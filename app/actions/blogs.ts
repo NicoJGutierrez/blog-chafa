@@ -4,8 +4,13 @@ import { redirect } from "next/navigation"
 import { addBlog } from "../services/blogs"
 import { revalidatePath } from "next/cache"
 import { addLike } from "../services/blogs"
+import { auth } from "@/auth"
 
 export const createBlog = async (formData: FormData) => {
+  const session = await auth()
+  if (!session) {
+    redirect("/login")
+  }
   const title = formData.get("title") as string
   const content = formData.get("content") as string
   const url = formData.get("url") as string

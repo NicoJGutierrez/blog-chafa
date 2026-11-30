@@ -1,6 +1,7 @@
 import { eq, sql } from "drizzle-orm"
 import { db } from "../../db"
 import { blogs } from "@/db/schema"
+import { getCurrentUser } from "./session"
 
 export const getblogs = async () => {
   return db.query.blogs.findMany({
@@ -20,11 +21,9 @@ export const addLike = async (id: number) => {
 }
 
 export const addBlog = async (title: string, content: string, url: string) => {
-  const user = await db.query.users.findFirst({
-    orderBy: sql`RANDOM()`,
-  })
+  const user = await getCurrentUser()
   if (!user) {
-    throw new Error("No hay usuarios para asociar al blog (probablemente no se puede acceder a la base de datos o está vacía).")
+    throw new Error("No existe un usuario autenticado para agregar un blog.")
   }
   return db.insert(blogs).values({ title, userId: user.id, content, url, likes: 0 })
 }

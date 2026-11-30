@@ -13,6 +13,7 @@ export const blogs = pgTable("blogs", {
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
   username: text("username").notNull().unique(),
+  passwordHash: text("password_hash").notNull().default(""),
 })
 
 export const usersRelations = relations(users, ({ many }) => ({

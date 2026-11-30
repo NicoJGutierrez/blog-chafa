@@ -1,17 +1,15 @@
-import Link from "next/link";
+import AuthSessionProvider from "./components/SessionProvider";
+import NavBar from "./components/Navbar";
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+
   return (
     <html lang="es">
       <body>
-        <nav>
-          <ul>
-            <Link href="/">Inicio</Link> {" | "}
-            <Link href="/blogs">Blogs</Link> {" | "}
-            <Link href="/blogs/new">Nuevo Blog</Link> {" | "}
-            <Link href="/users">Usuarios</Link>
-          </ul>
-        </nav>
+        <AuthSessionProvider>
+        <NavBar />
         {children}
+        </AuthSessionProvider>
       </body>
     </html>
   );
