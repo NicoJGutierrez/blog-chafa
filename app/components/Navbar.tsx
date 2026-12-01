@@ -15,11 +15,15 @@ export default function NavBar() {
         {session ? (
           <>
             <Link href="/blogs/new">Nuevo Blog</Link> {" | "}
-            <em>{session.user?.name} logged in</em>{" "}
+            <em>Hola, {session.user?.email}!</em>{" "}
             <button onClick={() => signOut()}>logout</button>
           </>
         ) : (
-          <Link href="/login">login</Link>
+          <>
+          <Link href="/login">login</Link> 
+          {" | "}
+          <Link href="/login/register">crear cuenta</Link>
+          </>
         )}
       </ul>
     </nav>
