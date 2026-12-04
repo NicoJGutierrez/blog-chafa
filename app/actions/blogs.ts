@@ -15,14 +15,14 @@ export const createBlog = async (
     redirect("/login")
   }
   const title = formData.get("title") as string
-  if (!title || title.length < 5) {
-    return { error: "Blog title must be at least 5 characters long" }
-  }
   const content = formData.get("content") as string
-  if (!content || content.length < 5) {
-    return { error: "Blog content must be at least 5 characters long" }
-  }
   const url = formData.get("url") as string
+  if (!title || title.length < 5) {
+    return { error: "Blog title must be at least 5 characters long", values: { title, content, url } }
+  }
+  if (!content || content.length < 5) {
+    return { error: "Blog content must be at least 5 characters long", values: { title, content, url } }
+  }
   await addBlog(title, content, url)
   revalidatePath("/blogs")
   redirect("/blogs")
