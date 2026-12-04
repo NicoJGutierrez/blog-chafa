@@ -14,9 +14,11 @@ export const createBlog = async (
   if (!session) {
     redirect("/login")
   }
+  
   const title = formData.get("title") as string
   const content = formData.get("content") as string
   const url = formData.get("url") as string
+
   if (!title || title.length < 5) {
     return { error: "Blog title must be at least 5 characters long", values: { title, content, url } }
   }
